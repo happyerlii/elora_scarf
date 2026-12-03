@@ -132,8 +132,15 @@ const tglStr = t => t ? new Date(t).toLocaleDateString("id-ID", { day: "numeric"
 const simpan = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const muat = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 /* Coba foto asli di folder gambar/ (1.jpg sampai 20.jpg). Jika tidak ada, pakai ilustrasi bawaan. */
-const foto = p => `<img src="gambar/${p.id}.jpg" alt="${esc(p.nama)}" loading="lazy" onerror="this.onerror=null;this.src=ILUSTRASI[${p.id}]">`;
-
+const foto = p => `<img src="gambar/${p.id}.jpg" alt="${esc(p.nama)}" loading="lazy" data-pid="${p.id}">`;
+/* Jika foto asli tidak ada, pakai ilustrasi bawaan (tanpa atribut onerror, supaya aman untuk CSP) */
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img instanceof HTMLImageElement && img.dataset.pid && !img.dataset.sudah) {
+    img.dataset.sudah = "1";
+    img.src = ILUSTRASI[img.dataset.pid];
+  }
+}, true);
 /* ===== State (dibagi antar halaman lewat localStorage) ===== */
 let keranjang = muat("elora_keranjang", [])
   .filter(i => { const p = PRODUK.find(x => x.id === i.id); return p && PALET[p.palet].some(c => c[0] === i.warna); });
