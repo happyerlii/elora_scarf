@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek File Web Elora Scarf</title>
+</head>
+<body style="font-family:system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem;line-height:1.7">
+  <h1>Cek File Web Elora Scarf</h1>
+  <p>Halaman ini memeriksa apakah semua file ada dan apakah <code>script.js</code> punya kesalahan penulisan. Buka lewat Live Server.</p>
+  <ul id="hasil"></ul>
+  <script>
+    const FILE = ["index.html", "produk.html", "detail.html", "keranjang.html", "checkout.html", "lacak.html", "tentang.html", "ulasan.html", "faq.html", "kontak.html", "style.css", "script.js"];
+    const ul = document.getElementById("hasil");
+    const baris = (ok, teks) => {
+      const li = document.createElement("li");
+      li.style.color = ok ? "#2f7d57" : "#c0395f";
+      li.textContent = (ok ? "OK: " : "BERMASALAH: ") + teks;
+      ul.appendChild(li);
+    };
+    (async () => {
+      for (const f of FILE) {
+        try {
+          const r = await fetch(f + "?cek=" + Date.now());
+          if (!r.ok) { baris(false, f + " tidak ditemukan (kode " + r.status + ")"); continue; }
+          const t = await r.text();
+          baris(true, f + " ditemukan (" + t.length + " karakter)");
+          if (f === "script.js") {
+            try { new Function(t); baris(true, "script.js: tidak ada kesalahan penulisan"); }
+            catch (e) { baris(false, "script.js ada kesalahan penulisan: " + e.message); }
+            baris(t.trim().endsWith("}"), "script.js berakhir dengan: " + t.trim().slice(-50).replace(/\s+/g, " "));
+          }
+        } catch (e) { baris(false, f + " gagal dibaca: " + e.message); }
+      }
+    })();
+  </script>
+</body>
+</html>

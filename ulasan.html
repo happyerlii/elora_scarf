@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apa Kata Mereka | Ulasan, Saran, dan Kritik Pelanggan Elora Scarf</title>
+  <meta name="description" content="Baca cerita, saran, dan kritik pelanggan Elora Scarf, lalu bagikan pengalamanmu. Rating toko 4,7 dari 5.">
+  <link rel="canonical" href="https://www.elorascarf.id/ulasan.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-halaman="ulasan">
+  <p id="muatGagal" class="muat-gagal">Halaman sedang dimuat… Jika tulisan ini tidak hilang, berarti script.js belum terbaca. Tekan F12 lalu buka tab Console untuk melihat penyebabnya.</p>
+  <main id="isi">
+    <section class="judul-halaman wadah">
+      <h1>Apa Kata Mereka</h1>
+      <p class="sub">Cerita, saran, dan kritik dari keluarga Elora. Setiap kata darimu membuat kami tumbuh 🌷</p>
+    </section>
+
+    <section class="wadah bagian-kecil">
+      <div class="ringkasan-rating">
+        <div class="skor">
+          <strong id="skorToko">4,7</strong>
+          <span class="bintang besar" id="bintangToko"></span>
+          <small id="jumlahToko"></small>
+        </div>
+        <div class="distribusi" id="distribusi" aria-label="Sebaran rating"></div>
+        <div class="ajakan">
+          <p><strong>Punya cerita belanja di Elora?</strong></p>
+          <p>Ulasan, saran, atau kritik, semuanya kami baca satu per satu.</p>
+          <a class="btn" href="#tulis">Tulis Ceritamu</a>
+        </div>
+      </div>
+
+      <div class="chip-grup chip-tengah" id="filterMasukan" role="group" aria-label="Filter cerita">
+        <button type="button" class="chip aktif" data-filter="semua">Semua</button>
+        <button type="button" class="chip" data-filter="ulasan">💗 Ulasan</button>
+        <button type="button" class="chip" data-filter="saran">💡 Saran</button>
+        <button type="button" class="chip" data-filter="kritik">🌱 Kritik</button>
+      </div>
+      <div class="masukan-grid" id="daftarMasukan"></div>
+
+      <section class="form-masukan" id="tulis" aria-labelledby="jdlTulis">
+        <h2 id="jdlTulis">Ceritakan Pengalamanmu 💌</h2>
+        <p class="sub">Bagikan ulasan, saran, atau kritik. Sebagai ucapan terima kasih, kamu mendapat voucher potongan Rp5.000.</p>
+        <div class="form-co" id="formMasukan">
+          <div class="jenis-grup" id="jenisGrup" role="group" aria-label="Jenis masukan">
+            <button type="button" class="chip aktif" data-jenis="ulasan">💗 Ulasan</button>
+            <button type="button" class="chip" data-jenis="saran">💡 Saran</button>
+            <button type="button" class="chip" data-jenis="kritik">🌱 Kritik</button>
+          </div>
+          <div>
+            <span class="label-kecil">Seberapa puas kamu?</span>
+            <div class="picker-bintang" id="pickerBintang" role="group" aria-label="Beri rating">
+              <button type="button" data-bintang="1" aria-label="1 bintang">★</button>
+              <button type="button" data-bintang="2" aria-label="2 bintang">★</button>
+              <button type="button" data-bintang="3" aria-label="3 bintang">★</button>
+              <button type="button" data-bintang="4" aria-label="4 bintang">★</button>
+              <button type="button" data-bintang="5" aria-label="5 bintang">★</button>
+            </div>
+          </div>
+          <label>Namamu <input type="text" id="namaMasukan" maxlength="30" autocomplete="given-name"></label>
+          <label>Ceritamu <textarea id="teksMasukan" rows="4" maxlength="250" placeholder="Ceritakan pengalaman belanjamu…"></textarea>
+            <small class="hitung" id="hitungKar">0/250</small></label>
+          <p class="galat" id="galatMasukan" role="alert"></p>
+          <button type="button" class="btn" id="kirimMasukan">Kirim Masukan</button>
+        </div>
+        <div class="sukses" id="terimaKasih" hidden>
+          <div class="besar">💝</div>
+          <h3>Terima kasih, <span id="namaTerima"></span>!</h3>
+          <p>Masukanmu sudah kami terima. Ini voucher untukmu:</p>
+          <p><button type="button" class="kode-salin" data-salin="MAKASIH5">MAKASIH5</button></p>
+          <p class="catatan">Potongan Rp5.000, minimal belanja Rp50.000. Klik kode untuk memakainya.</p>
+          <button type="button" class="btn garis kecil" id="tulisLagi">Tulis Lagi</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

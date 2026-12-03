@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lacak Pesanan | Elora Scarf</title>
+  <meta name="description" content="Lacak status pesananmu di Elora Scarf dengan kode pesanan dan nomor WhatsApp.">
+  <link rel="canonical" href="https://www.elorascarf.id/lacak.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-halaman="lacak">
+  <p id="muatGagal" class="muat-gagal">Halaman sedang dimuat… Jika tulisan ini tidak hilang, berarti script.js belum terbaca. Tekan F12 lalu buka tab Console untuk melihat penyebabnya.</p>
+  <main id="isi">
+    <section class="judul-halaman wadah">
+      <h1>Lacak Pesanan</h1>
+      <p class="sub">Masukkan kode pesanan dan nomor WhatsApp yang kamu pakai saat checkout.</p>
+    </section>
+    <section class="wadah sempit bagian-kecil">
+      <form class="kartu form-co" id="formLacak" novalidate>
+        <label>Kode pesanan <input type="text" id="lKode" placeholder="ELR-1234567" autocomplete="off"></label>
+        <label>No. WhatsApp <input type="tel" id="lHp" placeholder="08xxxxxxxxxx" autocomplete="tel"></label>
+        <p class="galat" id="galatLacak" role="alert"></p>
+        <button class="btn" type="submit">Lacak</button>
+      </form>
+      <div id="hasilLacak" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
