@@ -232,7 +232,7 @@ function pasangLayout() {
         <section>
           <h3>Kontak</h3>
           <p>📞 <a href="tel:+${CONFIG.WA_ADMIN}">0${CONFIG.WA_ADMIN.slice(2)}</a></p>
-          <p>✉️ <a href="mailto:halo@elorascarf.id">halo@elorascarf.id</a></p>
+          <p>✉️ <a href="mailto:halo@elorascarf.vercel.app">halo@elorascarf.vercel.app</a></p>
           <p>📷 <a href="https://instagram.com/elorascarf" target="_blank" rel="noopener">@elorascarf</a></p>
         </section>
         <section>
